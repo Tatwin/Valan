@@ -315,21 +315,26 @@ licord/
 
 ## 🌐 Deployment
 
-### Backend Deployment (Render/Heroku)
+### 🚀 Deploy to Vercel (Recommended)
 
-1. Create account on Render or Heroku
-2. Connect GitHub repository
-3. Set environment variables
-4. Deploy
+**⚡ Quick Deploy (15 minutes):** See [VERCEL_QUICK_DEPLOY.md](VERCEL_QUICK_DEPLOY.md)
 
-### Frontend Deployment (Vercel/Netlify)
+**📖 Detailed Guide:** See [VERCEL_DEPLOYMENT_GUIDE.md](VERCEL_DEPLOYMENT_GUIDE.md)
 
-1. Create account on Vercel or Netlify
-2. Connect GitHub repository
-3. Set build command: `npm run build`
-4. Set output directory: `dist`
-5. Add environment variables
-6. Deploy
+**Quick Overview:**
+1. Deploy backend to Vercel (set 6 environment variables)
+2. Deploy frontend to Vercel (set 1 environment variable)
+3. Update CORS configuration
+4. Seed database from local machine
+
+Both frontend and backend deploy to Vercel with automatic HTTPS, global CDN, and free hosting!
+
+### Alternative: Backend on Render, Frontend on Vercel/Netlify
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for complete instructions on deploying to:
+- **Backend:** Render or Heroku
+- **Frontend:** Vercel or Netlify
+- **Database:** MongoDB Atlas (required)
 
 ### MongoDB Atlas Setup
 
@@ -343,7 +348,7 @@ Quick steps:
 5. Get your connection string
 6. Update `MONGODB_URI` in backend `.env` file
 
-📖 **For detailed instructions with screenshots, see the complete guide: `backend/MONGODB_ATLAS_SETUP.md`**
+📖 **For detailed instructions, see: `backend/MONGODB_ATLAS_SETUP.md`**
 
 ## 📱 Responsive Design
 

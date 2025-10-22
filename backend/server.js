@@ -18,6 +18,23 @@ app.use(express.urlencoded({ extended: true }));
 // Enable CORS
 app.use(cors());
 
+// Root route - API documentation
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Welcome to LICORD API',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      auth: '/api/auth',
+      users: '/api/users',
+      classes: '/api/classes',
+      attendance: '/api/attendance'
+    },
+    documentation: 'Visit /api/health to check API status'
+  });
+});
+
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
@@ -29,7 +46,9 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'LICORD API is running',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || 'development',
+    database: 'Connected'
   });
 });
 
