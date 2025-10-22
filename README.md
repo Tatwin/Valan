@@ -61,7 +61,7 @@ A comprehensive **Student Attendance Tracking System** built with the MERN stack
 
 ### Prerequisites
 - Node.js (v14 or higher)
-- MongoDB (local or MongoDB Atlas)
+- **MongoDB Atlas account** (free tier available)
 - npm or yarn
 
 ### Installation
@@ -84,15 +84,31 @@ cd ../frontend
 npm install
 ```
 
-4. **Configure Environment Variables**
+4. **Configure MongoDB Atlas**
 
-Create a `.env` file in the `backend` folder:
+Follow the detailed guide in `backend/MONGODB_ATLAS_SETUP.md` to:
+- Create a MongoDB Atlas account
+- Set up a free cluster
+- Get your connection string
+
+Then create a `.env` file in the `backend` folder:
 ```env
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/licord
+# MongoDB Atlas Connection
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/licord?retryWrites=true&w=majority
+
+# JWT Configuration
 JWT_SECRET=your_secret_key_here_change_in_production
+JWT_EXPIRE=7d
+
+# Server Configuration
+PORT=5000
 NODE_ENV=development
+
+# CORS Configuration
+FRONTEND_URL=http://localhost:5173
 ```
+
+**📖 See `backend/MONGODB_ATLAS_SETUP.md` for step-by-step MongoDB Atlas setup instructions**
 
 Create a `.env` file in the `frontend` folder:
 ```env
@@ -317,10 +333,17 @@ licord/
 
 ### MongoDB Atlas Setup
 
-1. Create MongoDB Atlas account
-2. Create a new cluster
-3. Get connection string
-4. Update `MONGODB_URI` in backend .env
+**Complete setup guide available at: `backend/MONGODB_ATLAS_SETUP.md`**
+
+Quick steps:
+1. Create a free MongoDB Atlas account at [mongodb.com/cloud/atlas](https://www.mongodb.com/cloud/atlas)
+2. Create a new M0 (free) cluster
+3. Create a database user with read/write permissions
+4. Whitelist your IP address (0.0.0.0/0 for development)
+5. Get your connection string
+6. Update `MONGODB_URI` in backend `.env` file
+
+📖 **For detailed instructions with screenshots, see the complete guide: `backend/MONGODB_ATLAS_SETUP.md`**
 
 ## 📱 Responsive Design
 

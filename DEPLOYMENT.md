@@ -10,33 +10,40 @@ This guide will help you deploy the LICORD Student Attendance Tracking System to
 
 ## Step 1: MongoDB Atlas Setup
 
+**📖 For detailed step-by-step instructions, see: `backend/MONGODB_ATLAS_SETUP.md`**
+
+Quick overview:
+
 1. **Create MongoDB Atlas Account**
    - Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
    - Sign up for a free account
 
 2. **Create a Cluster**
-   - Click "Build a Cluster"
-   - Choose the free tier (M0)
-   - Select a cloud provider and region
+   - Click "Build a Database"
+   - Choose the free tier (M0 Sandbox)
+   - Select a cloud provider and region closest to your users
    - Click "Create Cluster"
 
 3. **Create Database User**
-   - Go to "Database Access"
+   - Go to "Database Access" under Security
    - Click "Add New Database User"
-   - Create username and password
+   - Create username and password (save the password!)
    - Grant "Read and write to any database" permission
 
-4. **Whitelist IP Address**
-   - Go to "Network Access"
+4. **Configure Network Access**
+   - Go to "Network Access" under Security
    - Click "Add IP Address"
-   - Click "Allow Access from Anywhere" (for development)
-   - For production, add specific IP addresses
+   - For development: "Allow Access from Anywhere" (0.0.0.0/0)
+   - For production: Add specific server IP addresses
 
 5. **Get Connection String**
-   - Click "Connect" on your cluster
+   - Go to "Database" → Click "Connect" on your cluster
    - Choose "Connect your application"
+   - Select "Node.js" driver
    - Copy the connection string
-   - Replace `<password>` with your database user password
+   - Format: `mongodb+srv://<username>:<password>@cluster.mongodb.net/licord?retryWrites=true&w=majority`
+
+**⚠️ Important:** Replace `<username>` and `<password>` with your actual credentials. Special characters in passwords should be URL-encoded.
 
 ## Step 2: Backend Deployment (Render)
 
